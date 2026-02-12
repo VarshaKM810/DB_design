@@ -1,0 +1,107 @@
+# search products
+# signup
+# login
+# add to cart
+# checkout
+# Suggested products
+# whishlist
+# reviews
+# track the order
+# customer support
+# order history
+# return and refund
+# update profile
+# update password
+# filter products
+# payment modes
+# share a product link
+# upload a image and find similar products
+
+from sqlalchemy import create_engine
+
+Base = declarative_base()
+
+class Cart(Base):
+   __tablename__ = 'cart'
+   id = Column(Integer, primary_key=True)
+   user_id = Column(Integer)
+   product_id = Column(Integer)
+   quantity = Column(Integer)
+   price = Column(Integer)
+   total = Column(Integer)
+   status = Column(String)
+   created_at = Column(DateTime)
+   updated_at = Column(DateTime)
+
+class Wishlist(Base):
+   __tablename__ = 'wishlist'
+   id = Column(Integer, primary_key=True)
+   user_id = Column(Integer)
+   product_id = Column(Integer)
+   status = Column(String)
+   created_at = Column(DateTime)
+   updated_at = Column(DateTime)
+
+class Product(Base):
+   __tablename__ = 'product'
+   id = Column(Integer, primary_key=True)
+   name = Column(String)
+   price = Column(Integer)
+   description = Column(String)
+   category = Column(String)
+   stock = Column(Integer)
+   image = Column(String)
+   size = Column(String) #7 sizes
+   color = Column(String) #20 colors
+   isprime = Column(Boolean)
+   taxpercent = Column(Integer)
+
+class ProductReview(Base):
+   __tablename__ = 'product_review'
+   id = Column(Integer, primary_key=True)
+   product_id = Column(Integer)
+   user_id = Column(Integer)
+   rating = Column(Integer)
+   review = Column(String)
+   created_at = Column(DateTime)
+   updated_at = Column(DateTime)
+
+
+class User(Base):
+   __tablename__ = 'user'
+   id = Column(Integer, primary_key=True)
+   name = Column(String)
+   email = Column(String)
+   password = Column(String)
+   address = Column(String)
+   phone = Column(String)
+   alt_phone = Column(String)
+   isprime = Column(Boolean)
+
+class Order(Base):
+   __tablename__ = 'order'
+   id = Column(Integer, primary_key=True)
+   user_id = Column(Integer)
+   product_id = Column(Integer)
+   quantity = Column(Integer)
+   price = Column(Integer)
+   total = Column(Integer)
+   status = Column(String)
+   created_at = Column(DateTime)
+   updated_at = Column(DateTime)
+   payment_type = Column(String)
+   payment_status = Column(String)
+
+class OrderDetails(Base):
+   __tablename__ = 'order_details'
+   id = Column(Integer, primary_key=True)
+   order_id = Column(Integer)
+   product_id = Column(Integer)
+   quantity = Column(Integer)
+   price = Column(Integer)
+   total = Column(Integer)
+   status = Column(String)
+   created_at = Column(DateTime)
+   updated_at = Column(DateTime)
+  
+   
